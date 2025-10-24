@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مقلب ممتع!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      transition: background-color 0.5s ease;
+    }
+
+    #stage1 { background-color: #f8f9fa; }
+    #stage2 { background-color: #e9ecef; }
+    #stage3 { background-color: #dee2e6; }
+    #stage4 { background-color: #ced4da; }
+    #win { background-color: #28a745; color: white; }
+
+    .btn {
+      padding: 20px 40px;
+      font-size: 24px;
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .message {
+      text-align: center;
+      font-size: 36px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body id="stage1">
+  <div id="content">
+    <button class="btn" onclick="nextStage(1)">اضغط هنا!</button>
+  </div>
+
+  <script>
+    let currentStage = 1;
+
+    function nextStage(stage) {
+      currentStage = stage + 1;
+
+      const body = document.body;
+      const content = document.getElementById('content');
+
+      if (currentStage === 2) {
+        body.id = 'stage2';
+        content.innerHTML = '<button class="btn" onclick="nextStage(2)">اضغط مرة ثانية!</button>';
+      } 
+      else if (currentStage === 3) {
+        body.id = 'stage3';
+        content.innerHTML = '<button class="btn" onclick="nextStage(3)">ما زال ما يكفي! اضغط!</button>';
+      } 
+      else if (currentStage === 4) {
+        body.id = 'stage4';
+        content.innerHTML = '<button class="btn" onclick="nextStage(4)">آخر مرة... اضغط!</button>';
+      } 
+      else if (currentStage === 5) {
+        body.id = 'win';
+        content.innerHTML = '<div class="message">مبروك! ربحت معانا العصبة 🎉</div>';
+      }
+    }
+  </script>
+</body>
+</html>
